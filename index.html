@@ -1,0 +1,80 @@
+/* --- STAGE 4: UPGRADED 3D CHERRY BLOSSOM TREE --- */
+.final-split-layout {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    width: 100%;
+    height: 100%;
+    gap: 15px;
+    overflow-y: auto;
+    padding-top: 10px;
+}
+
+.tree-container {
+    position: relative;
+    width: 200px;
+    height: 250px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+}
+
+/* Natural Tapered Trunk */
+.tree-trunk {
+    width: 15px;
+    height: 0;
+    background: linear-gradient(to bottom, #5c3d2e, #3d261a);
+    border-radius: 10px 10px 2px 2px;
+    z-index: 2;
+    transition: height 1s ease-out;
+}
+
+.screen.active .tree-trunk { height: 120px; }
+
+/* Organic Branches */
+.branch {
+    position: absolute;
+    background: #5c3d2e;
+    transform-origin: bottom center;
+    height: 0;
+    width: 6px;
+    border-radius: 3px;
+    transition: height 0.8s ease-out;
+}
+
+.b-left { bottom: 80px; left: 7px; transform: rotate(-40deg); }
+.b-right { bottom: 90px; right: 7px; transform: rotate(40deg); }
+
+.screen.active .b-left, .screen.active .b-right { height: 60px; }
+
+/* Realistic Multi-layered Canopy */
+.blossom-canopy {
+    position: absolute;
+    bottom: 100px;
+    width: 150px;
+    height: 150px;
+    pointer-events: none;
+    animation: sway 4s infinite ease-in-out;
+}
+
+.canopy-cluster {
+    position: absolute;
+    background: radial-gradient(circle, #ffb7c5, #e66780);
+    border-radius: 50% 50% 40% 40%;
+    opacity: 0;
+    transform: scale(0);
+    transition: all 1s ease-out;
+}
+
+.screen.active .canopy-cluster { opacity: 1; transform: scale(1); }
+
+.cc-back { width: 120px; height: 120px; top: 0; left: 15px; z-index: 1; }
+.cc-main { width: 100px; height: 100px; top: -20px; left: 25px; z-index: 2; }
+.cc-top { width: 80px; height: 80px; top: -50px; left: 35px; z-index: 3; }
+
+@keyframes sway {
+    0%, 100% { transform: rotate(-2deg); }
+    50% { transform: rotate(2deg); }
+}
+
